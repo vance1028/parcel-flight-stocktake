@@ -1,0 +1,201 @@
+{
+  "devices": [
+    {
+      "id": "survey-old",
+      "wire": "binary",
+      "boot": 7,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "survey-new",
+      "wire": "udp",
+      "boot": 3,
+      "retained": 5,
+      "requests": 2
+    },
+    {
+      "id": "ground",
+      "wire": "line",
+      "boot": 5,
+      "retained": 6,
+      "requests": 3
+    },
+    {
+      "id": "field-worker",
+      "wire": "line",
+      "boot": 6,
+      "retained": 4,
+      "requests": 1
+    }
+  ],
+  "parameters": {
+    "plots": {
+      "P": [
+        0,
+        20
+      ],
+      "Q": [
+        20,
+        40
+      ],
+      "R": [
+        50,
+        61
+      ]
+    },
+    "boundaryErrorM": 1.1,
+    "energyWindow": {
+      "at": 10,
+      "end": 34,
+      "usable": 24,
+      "big": 21,
+      "independent": 14,
+      "independentPurpose": "取回原始图及可定位标记，机载预览不给完整覆盖"
+    },
+    "yieldKgPerM": [
+      0.8,
+      1.2
+    ],
+    "reserved": {
+      "P": [
+        0,
+        8
+      ],
+      "R": []
+    }
+  },
+  "events": [
+    {
+      "at": 3,
+      "device": "ground",
+      "kind": "fieldPoint",
+      "body": {
+        "id": "r0",
+        "local": [
+          0,
+          0
+        ],
+        "world": [
+          3,
+          1
+        ],
+        "time": 3
+      }
+    },
+    {
+      "at": 7,
+      "device": "survey-old",
+      "kind": "swath",
+      "body": {
+        "boot": 7,
+        "strip": "s4",
+        "coverage": [
+          17,
+          25
+        ],
+        "quality": "oblique",
+        "base": "r0"
+      }
+    },
+    {
+      "at": 10,
+      "device": "field-worker",
+      "kind": "harvest",
+      "body": {
+        "crew": "c9",
+        "plot": "P",
+        "workOrder": "p1",
+        "worldRange": [
+          0,
+          8
+        ],
+        "state": "collected"
+      }
+    },
+    {
+      "at": 12,
+      "device": "ground",
+      "kind": "mapFix",
+      "body": {
+        "id": "r0",
+        "old": [
+          3,
+          1
+        ],
+        "new": [
+          4,
+          1
+        ],
+        "uncertain": 1.1,
+        "from": 4
+      }
+    },
+    {
+      "at": 16,
+      "device": "survey-new",
+      "kind": "swath",
+      "body": {
+        "boot": 3,
+        "strip": "s6",
+        "coverage": [
+          50,
+          61
+        ],
+        "quality": "preview",
+        "base": "r8"
+      }
+    },
+    {
+      "at": 18,
+      "device": "survey-new",
+      "kind": "cropMark",
+      "body": {
+        "boot": 3,
+        "strip": "s6",
+        "center": [
+          54,
+          1
+        ],
+        "error": [
+          0.1,
+          0.2
+        ]
+      }
+    },
+    {
+      "at": 20,
+      "device": "ground",
+      "kind": "fieldPoint",
+      "body": {
+        "id": "r8",
+        "local": [
+          0,
+          1
+        ],
+        "world": [
+          50,
+          1
+        ],
+        "time": 14
+      }
+    },
+    {
+      "at": 22,
+      "device": "survey-old",
+      "kind": "cropMark",
+      "body": {
+        "boot": 7,
+        "strip": "s4",
+        "center": [
+          19.6,
+          2
+        ],
+        "error": [
+          1.1,
+          0.3
+        ]
+      }
+    }
+  ]
+}
